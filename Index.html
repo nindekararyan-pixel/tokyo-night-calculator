@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+<title>calc // tokyo-night</title>
+<link rel="preconnect"
+  href="https://fonts.googleapis.com">
+<link rel="preconnect"
+  href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap"
+  rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <div class="calc" id="calc">
+ 
+    <div class="calc__glow"></div>
+ 
+    <div class="calc__display">
+      <div class="calc__prev" id="prevOp">&nbsp;</div>
+      <div class="calc__curr" id="currOp">0</div>
+    </div>
+ 
+    <div class="calc__grid">
+ 
+      <button class="key key--fn" data-action="clear">
+        AC
+      </button>
+      <button class="key key--fn" data-action="sign">
+        ±
+      </button>
+      <button class="key key--fn" data-action="percent">
+        %
+      </button>
+      <button class="key key--op" data-op="/">
+        ÷
+      </button>
+ 
+      <button class="key" data-num="7">7</button>
+      <button class="key" data-num="8">8</button>
+      <button class="key" data-num="9">9</button>
+      <button class="key key--op" data-op="*">
+        ×
+      </button>
+ 
+      <button class="key" data-num="4">4</button>
+      <button class="key" data-num="5">5</button>
+      <button class="key" data-num="6">6</button>
+      <button class="key key--op" data-op="-">
+        −
+      </button>
+ 
+      <button class="key" data-num="1">1</button>
+      <button class="key" data-num="2">2</button>
+      <button class="key" data-num="3">3</button>
+      <button class="key key--op" data-op="+">
+        +
+      </button>
+ 
+      <button class="key key--zero" data-num="0">
+        0
+      </button>
+      <button class="key" data-action="decimal">
+        .
+      </button>
+      <button class="key key--eq" data-action="equals">
+        =
+      </button>
+ 
+    </div>
+  </div>
+ 
+<script src="script.js"></script>
+</body>
+</html>
