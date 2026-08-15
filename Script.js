@@ -4,9 +4,8 @@ let prev = "";
 let op = null;
 let overwrite = true;
 
-
-const currE1 = document.getElementById("currOp");
-const prevE1 = document.getElementById("prevOp");
+const currEl = document.getElementById("currOp");
+const prevEl = document.getElementById("prevOp");
 const opBtns = document.querySelectorAll(
     ".key--op"
 );
@@ -33,7 +32,6 @@ function render() {
         : "\u00A0";
 }
 
-
 function opSymbol(o) {
     return { "/": "÷", "*": "×", "-": "−", "+": "+" }[o]
         || "";
@@ -44,7 +42,6 @@ function bump() {
     void currEl.offsetWidth;
     currEl.classList.add("pulse");
 }
-
 
 function inputNum(d) {
     if (curr === "Error") { clearAll(); }
@@ -211,9 +208,8 @@ calc.addEventListener("mousemove", (e) => {
 
 calc.addEventListener("mouseleave", () => {
     calc.style.transform = "rotateY(0) rotateX(0)";
-})
+});
 
 document.body.style.perspective = "1000px";
 calc.style.transformStyle = "preserve-3d";
 calc.style.transition = "transform 0.3s ease";
-
