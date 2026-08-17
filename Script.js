@@ -1,4 +1,6 @@
 // ---- state ----
+const STORE_KEY = "tn-calc-state";
+
 let curr = "0";
 let prev = "";
 let op = null;
@@ -9,6 +11,31 @@ const prevEl = document.getElementById("prevOp");
 const opBtns = document.querySelectorAll(
     ".key--op"
 );
+
+function saveState() {
+    const state = { curr, prev, op, overwrite };
+    try {
+        localStorage.setItem(
+            STORE_KEY, JSON.stringify(state)
+        );
+    } catch (e) {
+        // storage unavailable (private mode, etc) — ignore
+    }
+}
+
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        curr = s.curr ?? "0";
+        prev = s.prev ?? "";
+        op = s.op ?? null;
+        overwrite = s.overwrite ?? true;
+    } catch (e) {
+        // corrupted or unavailable — fall back to defaults
+    }
+}
 
 function fmt(n) {
     if (n === "") return "";
@@ -30,6 +57,7 @@ function render() {
     prevEl.textContent = prev
         ? `${fmt(prev)} ${opSymbol(op)}`
         : "\u00A0";
+    saveState();
 }
 
 function opSymbol(o) {
@@ -64,6 +92,11 @@ function clearAll() {
     op = null;
     overwrite = true;
     setActiveOp(null);
+    try {
+        localStorage.removeItem(STORE_KEY);
+    } catch (e) {
+        // ignore
+    }
 }
 
 function toggleSign() {
@@ -169,6 +202,8 @@ window.addEventListener("keydown", (e) => {
     bump();
 });
 
+loadState();
+setActiveOp(op);
 render();
 
 // ---- magnetic buttons ----
